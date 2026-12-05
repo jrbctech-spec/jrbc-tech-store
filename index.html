@@ -149,16 +149,27 @@
     </header>
 
     <div class="nav-tabs">
-      <button class="tab-btn active" onclick="switchTab(event, 'tab-marketplaces')">Varejo & Marketplaces</button>
+      <button class="tab-btn active" onclick="switchTab(event, 'servicos-em-palmas')">Serviços em Palmas</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-marketplaces')">Comprar online</button>
       <button class="tab-btn" onclick="switchTab(event, 'tab-b2b-calc')">Projetos B2B (Hardware + Serviço)</button>
-      <button class="tab-btn" onclick="switchTab(event, 'tab-distribuidor')">Equipamentos a Pronta Entrega</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-distribuidor')">Equipamentos sob cotação</button>
     </div>
 
+    <section id="servicos-em-palmas" class="tab-content active" aria-labelledby="titulo-servicos">
+      <div class="calc-box">
+        <h1 id="titulo-servicos">Manutenção de computadores em Palmas–TO</h1>
+        <p>Atendimento presencial para computadores e notebooks. Conte à JRBC Tech o que está acontecendo com seu equipamento e solicite uma avaliação.</p>
+        <p style="color: var(--text-muted);">Valor e prazo serão informados na cotação.</p>
+        <a class="btn btn-checkout" href="https://wa.me/5563981213180?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20manuten%C3%A7%C3%A3o%20de%20computador%20em%20Palmas.">Solicitar orçamento pelo WhatsApp</a>
+        <p><a class="btn btn-market" href="https://www.instagram.com/jrbc.tech/">Visitar o Instagram da JRBC</a></p>
+      </div>
+    </section>
+
     <!-- ABA 1: MARKETPLACES (B2C DIRETO) -->
-    <div id="tab-marketplaces" class="tab-content active">
+    <div id="tab-marketplaces" class="tab-content">
       <div style="margin-bottom: 20px;">
         <h3>Compre Online nos Nossos Marketplaces</h3>
-        <p style="color: var(--text-muted); font-size: 14px;">Produtos com pronta entrega e envio direto pela nossa loja oficial Shopee.</p>
+        <p style="color: var(--text-muted); font-size: 14px;">Consulte preço, disponibilidade e entrega na loja da JRBC na Shopee.</p>
       </div>
       <div class="grid" id="grid-marketplaces">
         <!-- Renderizado dinamicamente via JS -->
@@ -242,7 +253,7 @@
             </div>
             <div>
               <div style="font-size: 20px; font-weight: bold; margin: 15px 0 5px 0; color: #fff;">${p.price}</div>
-              <a href="${p.url}" target="_blank" class="btn btn-market" style="width: 100%; box-sizing: border-box;">Comprar na Shopee ↗</a>
+              <a href="${p.url}" target="_blank" class="btn btn-market" style="width: 100%; box-sizing: border-box;">Ver loja na Shopee ↗</a>
             </div>
           </div>
         `).join('');
