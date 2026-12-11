@@ -1,347 +1,328 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JRBC Tech Store | Equipamentos, Marketplaces & Soluções Corporativas</title>
-  <style>
-    :root {
-      --primary: #004aad;
-      --primary-dark: #002d6b;
-      --accent: #ff9900;
-      --bg: #0b0f19;
-      --card-bg: #131b2e;
-      --text: #ffffff;
-      --text-muted: #8fa0bc;
-      --border: #23314f;
-    }
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      margin: 0;
-      padding: 0;
-    }
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .logo-area {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .logo-area span { color: var(--accent); }
-    .nav-tabs {
-      display: flex;
-      gap: 12px;
-      margin: 30px 0;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px 24px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-    }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--primary);
-    }
-    .card-img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 6px;
-      margin-bottom: 15px;
-      border: 1px solid var(--border);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 4px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-    .badge-b2b { background: #0056b3; color: white; }
-    .badge-shopee { background: #ee4d2d; color: white; }
-    .badge-ml { background: #ffe600; color: #111; }
-    .badge-service { background: #10b981; color: white; }
-    .btn {
-      display: inline-block;
-      text-align: center;
-      padding: 12px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 700;
-      margin-top: 15px;
-      cursor: pointer;
-      border: none;
-    }
-    .btn-checkout { background: var(--accent); color: #111; }
-    .btn-market { background: #ff5722; color: white; }
-    .btn-b2b-builder { background: #10b981; color: white; }
-    .calc-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      padding: 24px;
-      border-radius: 12px;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-    .calc-group { margin-bottom: 16px; }
-    .calc-group label { display: block; margin-bottom: 6px; font-size: 14px; color: var(--text-muted); }
-    .calc-group select, .calc-group input {
-      width: 100%;
-      padding: 10px;
-      border-radius: 6px;
-      background: #0b0f19;
-      border: 1px solid var(--border);
-      color: white;
-      box-sizing: border-box;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSD com instalação em Palmas | JRBC Tech Store</title>
+  <meta name="description" content="Compare os combos de SSD CoreTech 256 GB com instalação em Palmas–TO e consulte a compatibilidade do seu equipamento.">
+  <link rel="icon" href="assets/images/icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="css/store.css?v=4">
+  <script type="module" src="js/cart.mjs"></script>
+  <script src="js/b2b.js" defer></script>
+  <script src="js/store.js?v=4" defer></script>
 </head>
 <body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <img src="assets/images/logo.png" alt="JRBC Tech" width="62" height="62">
+        <span aria-hidden="true">JRBC Tech <small>Store</small></span>
+      </a>
 
-  <div class="container">
-    <header class="header">
-      <div class="logo-area">JRBC <span>TECH STORE</span></div>
-      <div>
-        <span style="color: var(--text-muted); font-size: 13px;">Palmas/TO &bull; Operação B2B e Varejo</span>
-      </div>
-    </header>
-
-    <div class="nav-tabs">
-      <button class="tab-btn active" onclick="switchTab(event, 'servicos-em-palmas')">Serviços em Palmas</button>
-      <button class="tab-btn" onclick="switchTab(event, 'tab-marketplaces')">Comprar online</button>
-      <button class="tab-btn" onclick="switchTab(event, 'tab-b2b-calc')">Projetos B2B (Hardware + Serviço)</button>
-      <button class="tab-btn" onclick="switchTab(event, 'tab-distribuidor')">Equipamentos sob cotação</button>
+      <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg>
+        <input type="search" aria-label="Buscar na loja" placeholder="Buscar SSD, memória RAM, placa-mãe ou serviço...">
+      </label>
+      <a href="https://www.jrbctech.com.br/">Site Institucional ↗</a>
+      <a class="green" href="https://wa.me/5563936180837">WhatsApp Palmas</a>
+      <a class="cart-link" href="#cart-info" aria-label="Ver carrinho"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-10H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg><span id="cart-count" aria-live="polite">0</span></a>
     </div>
-
-    <section id="servicos-em-palmas" class="tab-content active" aria-labelledby="titulo-servicos">
-      <div class="calc-box">
-        <h1 id="titulo-servicos">Manutenção de computadores em Palmas–TO</h1>
-        <p>Atendimento presencial para computadores e notebooks. Conte à JRBC Tech o que está acontecendo com seu equipamento e solicite uma avaliação.</p>
-        <p style="color: var(--text-muted);">Valor e prazo serão informados na cotação.</p>
-        <a class="btn btn-checkout" href="https://wa.me/5563981213180?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20manuten%C3%A7%C3%A3o%20de%20computador%20em%20Palmas.">Solicitar orçamento pelo WhatsApp</a>
-        <p><a class="btn btn-market" href="https://www.instagram.com/jrbc.tech/">Visitar o Instagram da JRBC</a></p>
-      </div>
-      <div class="calc-box" id="suporte-notebook" style="margin-top: 20px;">
-        <h2>Suporte ajustável JOMAA para notebook</h2>
-        <p>Acessório em alumínio com ajuste de altura para organizar o posto de trabalho. Consulte a compatibilidade com seu notebook e, se precisar, peça também suporte presencial da JRBC em Palmas.</p>
-        <p style="color: var(--text-muted);">Sob encomenda. A JRBC confirma disponibilidade, valor total e prazo antes do pedido.</p>
-        <a class="btn btn-checkout" href="https://wa.me/5563981213180?text=Ol%C3%A1%2C%20JRBC%20Tech!%20Gostaria%20de%20cotar%20o%20suporte%20ajust%C3%A1vel%20JOMAA%20para%20notebook%2C%20refer%C3%AAncia%20JRBC-ACC-001.%20Podem%20confirmar%20valor%2C%20prazo%20para%20Palmas%20e%20op%C3%A7%C3%A3o%20de%20configura%C3%A7%C3%A3o%20do%20meu%20posto%20de%20trabalho%3F">Cotar suporte para notebook</a>
-      </div>
-    </section>
-
-    <!-- ABA 1: MARKETPLACES (B2C DIRETO) -->
-    <div id="tab-marketplaces" class="tab-content">
-      <div style="margin-bottom: 20px;">
-        <h3>Compre Online nos Nossos Marketplaces</h3>
-        <p style="color: var(--text-muted); font-size: 14px;">Consulte preço, disponibilidade e entrega na loja da JRBC na Shopee.</p>
-      </div>
-      <div class="grid" id="grid-marketplaces">
-        <!-- Renderizado dinamicamente via JS -->
-      </div>
-    </div>
-
-    <!-- ABA 2: CALCULADORA B2B DE PROJETOS -->
-    <div id="tab-b2b-calc" class="tab-content">
-      <div class="calc-box">
-        <span class="badge badge-service">Exclusivo Almoxarifado / Compras</span>
-        <h2>Calculadora de Escopo & Materiais B2B</h2>
-        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">
-          Selecione a necessidade técnica da sua empresa para calcular os insumos, horas de implantação e prazo estimado.
-        </p>
-
-        <div class="calc-group">
-          <label>Tipo de Demanda Técnica</label>
-          <select id="project-type" onchange="calcularEscopo()">
-            <option value="rede">Implantação de Pontos de Rede Estruturada</option>
-            <option value="bancada">Instalação & Virtualização de Servidor (Rack/Bancada)</option>
-          </select>
-        </div>
-
-        <div class="calc-group">
-          <label id="lbl-quantidade">Quantidade de Pontos</label>
-          <input type="number" id="project-qty" value="5" min="1" max="50" oninput="calcularEscopo()">
-        </div>
-
-        <div id="escopo-resultado" style="background: #0b0f19; border: 1px dashed var(--border); padding: 16px; border-radius: 8px; margin-top: 15px;"></div>
-
-        <button class="btn btn-b2b-builder" style="width: 100%; margin-top: 15px;" onclick="solicitarOrcamentoFormal()">Gerar Pedido Faturado com OS</button>
-      </div>
-    </div>
-
-    <section class="calc-box" aria-labelledby="titulo-upgrades-sob-encomenda">
-      <h2 id="titulo-upgrades-sob-encomenda">Peças sob encomenda</h2>
-      <p>Informe o modelo do equipamento e o CEP para confirmar compatibilidade, disponibilidade e frete. Instalação em Palmas sob orçamento.</p>
-      <div class="grid">
-        <article class="card">
-          <div><h3>Memória DDR3 8 GB 1600 MHz para desktop</h3><p>Disponibilidade mediante confirmação da reposição.</p></div>
-          <a class="btn btn-checkout" href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20pre%C3%A7o%2C%20disponibilidade%20e%20frete%20de%20Mem%C3%B3ria%20DDR3%208%20GB%201600%20MHz%20para%20desktop%20(JRBC-RAM-DDR3-1600-8GB-DESK).%20Meu%20CEP%20%C3%A9%20">Consultar preço e prazo</a>
-        </article>
-        <article class="card">
-          <div><h3>Memória DDR3 8 GB 1600 MHz para notebook</h3><p>Confira a compatibilidade com o modelo do notebook.</p></div>
-          <a class="btn btn-checkout" href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20pre%C3%A7o%2C%20disponibilidade%20e%20frete%20de%20Mem%C3%B3ria%20DDR3%208%20GB%201600%20MHz%20para%20notebook%20(JRBC-RAM-DDR3-1600-8GB-NOTE).%20Meu%20CEP%20%C3%A9%20">Consultar preço e prazo</a>
-        </article>
-        <article class="card">
-          <div><h3>SSD SATA 2,5″ 256 GB</h3><p>Para computadores com conexão SATA compatível.</p></div>
-          <a class="btn btn-checkout" href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20pre%C3%A7o%2C%20disponibilidade%20e%20frete%20de%20SSD%20SATA%202%2C5%E2%80%B3%20256%20GB%20(JRBC-SSD-SATA25-256GB).%20Meu%20CEP%20%C3%A9%20">Consultar preço e prazo</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- ABA 3: EQUIPAMENTOS DIRETO DO DISTRIBUIDOR -->
-    <div id="tab-distribuidor" class="tab-content">
-      <div style="margin-bottom: 20px;">
-        <h3>Equipamentos Faturados Direto do Distribuidor</h3>
-        <p style="color: var(--text-muted); font-size: 14px;">Envio do armazém com faturamento direto para o endereço da sua empresa.</p>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <div>
-            <span class="badge badge-b2b">Distribuidor Oficial</span>
-            <h3>Servidor Dell PowerEdge R640 1U</h3>
-            <p style="color: var(--text-muted); font-size: 13px;">Dual Intel Xeon, 64GB ECC, iDRAC9, Fontes Redundantes.</p>
-          </div>
-          <div>
-            <div style="font-size: 16px; font-weight: bold; color: var(--accent); margin: 10px 0;">Faturamento Direto PJ</div>
-            <button class="btn btn-checkout" style="width: 100%;" onclick="solicitarContatoCorporativo('Dell R640')">Solicitar Cotação B2B</button>
+    <nav aria-label="Categorias"><div class="wrap categories">
+      <button data-filter="all" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Todos</button>
+      <button data-filter="combo" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M7 5l10 5"/></svg>Combos com Instalação</button>
+      <button data-filter="ssd" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 14l4-10h12l4 10v6H2zM2 14h20M6 17h1M10 17h1"/></svg>SSDs NVMe &amp; SATA</button>
+      <button data-filter="ram" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v12H2zM6 9v4M10 9v4M14 9v4M18 9v4M5 17v3h14v-3"/></svg>Memórias RAM</button>
+      <button data-filter="board" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM6 6h7v7H6zM17 6v7M6 17h12"/></svg>Placas-Mãe</button>
+      <button data-filter="cloud" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19a5 5 0 0 1-1-10 7 7 0 0 1 14 1 4.5 4.5 0 0 1-1 9z"/></svg>Licenças &amp; Nuvem</button>
+      <button data-filter="shop" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>Loja Shopee</button>
+    </div></nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Instalação em Palmas–TO</p>
+          <h1>SSD CoreTech <em>256 GB</em><br>com instalação</h1>
+          <p>Escolha o SATA III ou leve o NVMe M.2 com clonagem de dados incluída.</p>
+          <div class="actions">
+            <a class="button primary" href="#ssds">Ver combos ↓</a>
+            <a class="button outline" href="https://wa.me/5563936180837">Falar no WhatsApp ↗</a>
           </div>
         </div>
+        <div class="hero-products" aria-hidden="true">
+          <img src="assets/images/coretech-sata-256.jpg" width="800" height="597" alt="">
+          <img src="assets/images/coretech-nvme-256.jpg" width="800" height="597" alt="" fetchpriority="high">
+        </div>
       </div>
     </div>
+    <div class="wrap">
+      <div class="filter-summary" hidden>
+        <p id="results" role="status"></p>
+        <button id="clear-filters">Limpar filtros ×</button>
+      </div>
+      <section id="ssds">
+        <h2>COMBOS EM DESTAQUE — INSTALAÇÃO EM PALMAS–TO</h2>
+        <div class="products">
+        <article class="product" data-category="combo" data-tags="combos serviço ssds">
+          <figure class="product-photo" data-interface="NVMe M.2">
+            <img src="assets/images/coretech-nvme-256.jpg" alt="SSD CoreTech NVMe M.2 256 GB" width="800" height="597">
+          </figure>
+          <div class="product-body">
+            <h3>SSD CoreTech NVMe M.2 256 GB</h3>
+            <ul><li>SSD NVMe M.2 de 256 GB</li><li>Instalação em Palmas–TO</li><li>Clonagem de dados</li></ul>
+            <p class="price" data-unit-price>R$ 534,38</p>
+            <small>Pix ou cartão via InfinitePay</small>
+            <button type="button" class="button primary" data-add="nvme-256" aria-label="Adicionar ao carrinho: SSD NVMe" hidden disabled>Adicionar ao carrinho</button>
+            <a class="button primary" href="https://loja.infinitepay.io/jrbc-tech/ndq1053-ssd-coretech-nvme-m2-256-gb-com-instalacao">COMPRAR NA INFINITEPAY</a>
+            <a class="button outline help" href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20gostaria%20de%20confirmar%20a%20compatibilidade%20do%20SSD%20CoreTech%20NVMe%20M.2%20256%20GB%20com%20meu%20computador.">Tirar dúvida de compatibilidade</a>
+          </div>
+        </article>
+        <article class="product" data-category="combo" data-tags="combos serviço ssds">
+          <figure class="product-photo" data-interface="SATA III">
+            <img srcset="assets/images/coretech-sata-256.jpg" src="https://coretechhardware.com.br/assets/maytec-ssd-sata-256-opt-MD58Nlmw.jpg" alt="SSD CoreTech Vortex SATA III 256 GB" width="800" height="600">
+          </figure>
+          <div class="product-body">
+            <h3>SSD CoreTech SATA III 256 GB</h3>
+            <ul><li>SSD SATA III de 256 GB</li><li>Instalação em Palmas–TO</li></ul>
+            <p class="price" data-unit-price>R$ 403,14</p>
+            <small>Pix ou cartão via InfinitePay</small>
+            <button type="button" class="button primary" data-add="sata-256" aria-label="Adicionar ao carrinho: SSD SATA" hidden disabled>Adicionar ao carrinho</button>
+            <a class="button primary" href="https://loja.infinitepay.io/jrbc-tech/iek7294-ssd-coretech-sata-iii-256-gb-com-instalaca">COMPRAR NA INFINITEPAY</a>
+            <a class="button outline help" href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20gostaria%20de%20confirmar%20a%20compatibilidade%20do%20SSD%20CoreTech%20SATA%20III%20256%20GB%20com%20meu%20computador.">Tirar dúvida de compatibilidade</a>
+          </div>
+        </article>
+        </div>
+      </section>
+      <p id="cart-info">Carrinho indisponível. Use os links individuais da InfinitePay nos combos.</p>
+      <aside id="carrinho" class="cart" aria-labelledby="cart-title" hidden>
+        <h2 id="cart-title">Seu carrinho</h2>
+        <p id="cart-empty">Adicione um combo para começar.</p>
+        <ul id="cart-items" aria-label="Itens do carrinho"></ul>
+        <div class="subtotal"><span>Subtotal</span><strong id="cart-subtotal">R$ 0,00</strong></div>
+        <button type="button" class="button primary" id="cart-checkout" disabled>Finalizar na InfinitePay</button>
+        <p class="cart-status" id="cart-status" role="status"></p>
+        <noscript><p>Ative o JavaScript para usar o carrinho ou compre pelo link individual.</p></noscript>
+      </aside>
 
-  </div>
+      <section id="coretech">
+        <h2>CATÁLOGO HARDWARE CORETECH</h2>
+        <div class="catalog-grid">
+          <article class="catalog-card" data-category="ssd" data-tags="hardware CoreTech ssds">
+            <img srcset="assets/images/coretech-nvme-256.jpg" src="https://coretechhardware.com.br/assets/maytec-ssd-nvme-256-opt-BSSwjR28.jpg" alt="" loading="lazy" width="400" height="300">
+            <small>Estoque sob consulta</small>
+            <h3>NV3 NVMe M.2 256 GB</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20cotar%20NV3%20NVMe%20M.2%20256%20GB%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="ssd" data-tags="hardware CoreTech ssds">
+            <img src="https://coretechhardware.com.br/assets/coretech-nv3-512gb-catalog-ClPWTpMa.jpg" alt="" loading="lazy" width="400" height="300">
+            <small>Estoque sob consulta</small>
+            <h3>NV3 NVMe M.2 512 GB</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20cotar%20NV3%20NVMe%20M.2%20512%20GB%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="ssd" data-tags="hardware CoreTech ssds">
+            <img src="https://coretechhardware.com.br/assets/vortex-512gb-purple-catalog-BOB7wO9T.jpg" alt="" loading="lazy" width="400" height="300">
+            <small>Estoque sob consulta</small>
+            <h3>Vortex SATA III 512 GB</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20cotar%20Vortex%20SATA%20III%20512%20GB%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="ssd" data-tags="hardware CoreTech ssds">
+            <img srcset="assets/images/coretech-sata-256.jpg" src="https://coretechhardware.com.br/assets/maytec-ssd-sata-256-opt-MD58Nlmw.jpg" alt="" loading="lazy" width="400" height="300">
+            <small>Estoque sob consulta</small>
+            <h3>Vortex SATA III 256 GB</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20cotar%20Vortex%20SATA%20III%20256%20GB%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="ssd" data-tags="hardware CoreTech ssds">
+            <img src="https://coretechhardware.com.br/assets/maytec-ssd-sata-128-opt-ClX26_Wd.jpg" alt="" loading="lazy" width="400" height="300">
+            <small>Estoque sob consulta</small>
+            <h3>Vortex SATA III 128 GB</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20cotar%20Vortex%20SATA%20III%20128%20GB%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="ram" data-tags="hardware CoreTech memórias ram">
+            <img src="https://coretechhardware.com.br/assets/maytec-ddr4-3200-16gb-opt-DMmm2WdQ.jpg" alt="" loading="lazy" decoding="async" fetchpriority="low" width="400" height="300">
+            <small>Estoque sob consulta</small>
+            <h3>Spectra Warrior DDR4 3200 MHz 16 GB</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20cotar%20Spectra%20Warrior%20DDR4%203200%20MHz%2016%20GB%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="ram" data-tags="hardware CoreTech memórias ram">
+            <img src="https://coretechhardware.com.br/assets/maytec-ddr4-3200-8gb-opt-bZmcZO22.jpg" alt="" loading="lazy" decoding="async" fetchpriority="low" width="400" height="300">
+            <small>Estoque sob consulta</small>
+            <h3>Spectra Warrior DDR4 3200 MHz 8 GB</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20cotar%20Spectra%20Warrior%20DDR4%203200%20MHz%208%20GB%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="ram" data-tags="hardware CoreTech memórias ram">
+            <img src="https://coretechhardware.com.br/assets/maytec-ddr4-desktop-opt-CSkshpgc.jpg" alt="" loading="lazy" decoding="async" fetchpriority="low" width="400" height="300">
+            <small>Estoque sob consulta</small>
+            <h3>DDR4 2666 MHz 8 GB Desktop</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20cotar%20DDR4%202666%20MHz%208%20GB%20Desktop%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="ram" data-tags="hardware CoreTech memórias ram">
+            <img src="https://coretechhardware.com.br/assets/maytec-ddr4-notebook-opt-C47kcKKH.jpg" alt="" loading="lazy" decoding="async" fetchpriority="low" width="400" height="300">
+            <small>Estoque sob consulta</small>
+            <h3>DDR4 2666 MHz 8 GB Notebook</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20cotar%20DDR4%202666%20MHz%208%20GB%20Notebook%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="ram" data-tags="hardware CoreTech memórias ram">
+            <img src="https://coretechhardware.com.br/assets/maytec-ddr3-desktop-opt-DZpORzqT.jpg" alt="" loading="lazy" decoding="async" fetchpriority="low" width="400" height="300">
+            <small>Estoque sob consulta</small>
+            <h3>DDR3 1600 MHz 8 GB Desktop</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20cotar%20DDR3%201600%20MHz%208%20GB%20Desktop%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="ram" data-tags="hardware CoreTech memórias ram">
+            <img src="https://coretechhardware.com.br/assets/maytec-ddr3-notebook-opt-Ct5Nc8l6.jpg" alt="" loading="lazy" decoding="async" fetchpriority="low" width="400" height="300">
+            <small>Estoque sob consulta</small>
+            <h3>DDR3 1600 MHz 8 GB Notebook</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20cotar%20DDR3%201600%20MHz%208%20GB%20Notebook%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="board" data-tags="hardware CoreTech placas mãe">
+            <img src="https://coretechhardware.com.br/assets/coretech-b75-dark-fit-OTWasQpi.jpg" alt="" loading="lazy" width="400" height="300">
+            <small>Estoque sob consulta</small>
+            <h3>Placa-mãe CoreTech B75</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20cotar%20Placa-m%C3%A3e%20CoreTech%20B75%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="launch" data-tags="hardware CoreTech lançamentos 2027">
+            <img src="https://coretechhardware.com.br/assets/launch-2027-spectra-he-DRXgTC-2.jpg" alt="" loading="lazy" width="400" height="300">
+            <small>Previsto para 2027</small>
+            <h3>Teclado Spectra HE</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20consultar%20a%20previs%C3%A3o%20e%20o%20pre%C3%A7o%20de%20Teclado%20Spectra%20HE%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="launch" data-tags="hardware CoreTech lançamentos 2027">
+            <img src="https://coretechhardware.com.br/assets/launch-2027-spectra-h7-DGkqwHK6.jpg" alt="" loading="lazy" width="400" height="300">
+            <small>Previsto para 2027</small>
+            <h3>Headset Spectra Wireless H7</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20consultar%20a%20previs%C3%A3o%20e%20o%20pre%C3%A7o%20de%20Headset%20Spectra%20Wireless%20H7%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="launch" data-tags="hardware CoreTech lançamentos 2027">
+            <img src="https://coretechhardware.com.br/assets/launch-2027-kit-spectra-C_6QD35-.jpg" alt="" loading="lazy" width="400" height="300">
+            <small>Previsto para 2027</small>
+            <h3>Kit Gamer Spectra</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20consultar%20a%20previs%C3%A3o%20e%20o%20pre%C3%A7o%20de%20Kit%20Gamer%20Spectra%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="launch" data-tags="hardware CoreTech lançamentos 2027">
+            <img src="https://coretechhardware.com.br/assets/launch-2027-office-combo-DkHm24hh.jpg" alt="" loading="lazy" width="400" height="300">
+            <small>Previsto para 2027</small>
+            <h3>Combo Office Wireless</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20consultar%20a%20previs%C3%A3o%20e%20o%20pre%C3%A7o%20de%20Combo%20Office%20Wireless%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="launch" data-tags="hardware CoreTech lançamentos 2027">
+            <img src="https://coretechhardware.com.br/assets/launch-2027-spectra-air-DjaFw8P4.jpg" alt="" loading="lazy" width="400" height="300">
+            <small>Previsto para 2027</small>
+            <h3>Mouse Spectra Air</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20consultar%20a%20previs%C3%A3o%20e%20o%20pre%C3%A7o%20de%20Mouse%20Spectra%20Air%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="launch" data-tags="hardware CoreTech lançamentos 2027">
+            <img src="https://coretechhardware.com.br/assets/launch-2027-spectra-chair-wdTBSKVU.jpg" alt="" loading="lazy" width="400" height="300">
+            <small>Previsto para 2027</small>
+            <h3>Cadeira Spectra</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20consultar%20a%20previs%C3%A3o%20e%20o%20pre%C3%A7o%20de%20Cadeira%20Spectra%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+          <article class="catalog-card" data-category="launch" data-tags="hardware CoreTech lançamentos 2027">
+            <img src="https://coretechhardware.com.br/assets/launch-2027-volt-chair-CGfsuNPo.jpg" alt="" loading="lazy" width="400" height="300">
+            <small>Previsto para 2027</small>
+            <h3>Cadeira Volt</h3>
+            <a href="https://wa.me/5563936180837?text=Ol%C3%A1%2C%20quero%20consultar%20a%20previs%C3%A3o%20e%20o%20pre%C3%A7o%20de%20Cadeira%20Volt%20da%20CoreTech.">CONSULTAR NO WHATSAPP</a>
+          </article>
+        </div>
+      </section>
+      <section id="servicos" data-category="cloud">
+        <h2>LICENÇAS E SERVIÇOS EM NUVEM — INGRAM</h2>
+        <p>Informe os dados da empresa para pedir uma cotação pelo WhatsApp.</p>
+        <form id="quote">
+          <label>Nome da empresa<input name="company" autocomplete="organization" required pattern=".*\S.*"></label>
+          <label>Solução<input name="solution" required pattern=".*\S.*"></label>
+          <label>Nº de usuários<input name="users" type="number" min="1" required></label>
+          <button class="button primary">SOLICITAR COTAÇÃO</button>
+        </form>
+      </section>
+      <section class="shopee" data-category="shop">
+        <h2>ACESSÓRIOS NA SHOPEE</h2>
+        <a class="button outline" href="https://shopee.com.br/shop/559951636/" target="_blank" rel="noopener">Ver loja na Shopee ↗</a>
+      </section>
+      <details class="secondary-card" data-category="business">
+        <summary>Calculadora de projetos B2B</summary>
+        <div class="calc-box">
+          <span class="badge badge-service">Exclusivo Almoxarifado / Compras</span>
+          <h2>Calculadora de Escopo & Materiais B2B</h2>
+          <p style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">
+            Selecione a necessidade técnica da sua empresa para calcular os insumos, horas de implantação e prazo estimado.
+          </p>
+          <p class="b2b-estimate" id="b2b-estimate">
+            <strong>Estimativa preliminar sujeita a diagnóstico técnico presencial.</strong>
+            O escopo, o prazo e o valor final serão definidos após a vistoria.
+          </p>
 
-  <script>
-    function switchTab(evt, tabId) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-      
-      evt.target.classList.add('active');
-      document.getElementById(tabId).classList.add('active');
-    }
+          <div class="calc-group">
+            <label for="project-type">Tipo de Demanda Técnica</label>
+            <select id="project-type" onchange="calcularEscopo()">
+              <option value="rede">Implantação de Pontos de Rede Estruturada</option>
+              <option value="bancada">Instalação & Virtualização de Servidor (Rack/Bancada)</option>
+            </select>
+          </div>
 
-    // Carrega o lote da Shopee dinamicamente
-    async function carregarProdutosShopee() {
-      const container = document.getElementById('grid-marketplaces');
-      try {
-        const res = await fetch('data/products_shopee.json');
-        const items = await res.json();
-        
-        container.innerHTML = items.map(p => `
+          <div class="calc-group">
+            <label id="lbl-quantidade" for="project-qty">Quantidade de Pontos</label>
+            <input type="number" id="project-qty" value="5" min="1" max="50" oninput="calcularEscopo()">
+          </div>
+
+          <div id="escopo-resultado" style="background: #05080F; border: 1px dashed var(--border); padding: 16px; border-radius: 8px; margin-top: 15px;"></div>
+
+          <button class="btn btn-b2b-builder" style="width: 100%; margin-top: 15px;" aria-describedby="b2b-estimate" onclick="solicitarOrcamentoFormal()">Solicitar diagnóstico e orçamento</button>
+        </div>
+      </details>
+      <details class="secondary-card" data-category="business">
+        <summary>Equipamentos para empresas</summary>
+        <div style="margin-bottom: 20px;">
+          <h3>Equipamentos Faturados Direto do Distribuidor</h3>
+          <p style="color: var(--muted); font-size: 14px;">Envio do armazém com faturamento direto para o endereço da sua empresa.</p>
+        </div>
+        <div class="grid">
           <div class="card">
             <div>
-              <img src="${p.image}" alt="${p.title}" class="card-img" onerror="this.src='https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80'">
-              <span class="badge ${p.badge_class}">${p.badge}</span>
-              <h3 style="font-size: 16px; margin: 8px 0;">${p.title}</h3>
-              <p style="color: var(--text-muted); font-size: 13px; line-height: 1.4;">${p.description}</p>
+              <span class="badge badge-b2b">Distribuidor Oficial</span>
+              <h3>Servidor Dell PowerEdge R640 1U</h3>
+              <p style="color: var(--muted); font-size: 13px;">Dual Intel Xeon, 64GB ECC, iDRAC9, Fontes Redundantes.</p>
             </div>
             <div>
-              <div style="font-size: 20px; font-weight: bold; margin: 15px 0 5px 0; color: #fff;">${p.price}</div>
-              <a href="${p.url}" target="_blank" class="btn btn-market" style="width: 100%; box-sizing: border-box;">Ver loja na Shopee ↗</a>
+              <div style="font-size: 16px; font-weight: bold; color: var(--amber); margin: 10px 0;">Faturamento Direto PJ</div>
+              <button class="btn btn-checkout" style="width: 100%;" onclick="solicitarContatoCorporativo('Dell R640')">Solicitar Cotação B2B</button>
             </div>
           </div>
-        `).join('');
-      } catch (e) {
-        console.error('Erro ao carregar produtos:', e);
-      }
-    }
-
-    function calcularEscopo() {
-      const tipo = document.getElementById('project-type').value;
-      const qty = parseInt(document.getElementById('project-qty').value) || 1;
-      const res = document.getElementById('escopo-resultado');
-
-      if (tipo === 'rede') {
-        const cabosMetros = qty * 45;
-        const conectores = qty * 2;
-        const horas = Math.ceil(qty * 1.5);
-        const dias = Math.ceil(horas / 6);
-
-        res.innerHTML = `
-          <strong style="color: #10b981;">Lista de Materiais Necessários:</strong>
-          <ul style="font-size: 13px; color: var(--text-muted); margin: 8px 0; padding-left: 20px;">
-            <li>${cabosMetros}m de Cabo Cat6 Homologado 100% Cobre</li>
-            <li>${conectores} Conectores Macho RJ-45 Cat6 + ${qty} Keystones Fêmea</li>
-            <li>${qty} Patch Cords de manobra (1,5m)</li>
-            <li>${qty} Caixas de sobrepor com espelho</li>
-          </ul>
-          <div style="font-size: 13px; border-top: 1px solid var(--border); padding-top: 8px;">
-            <strong>Mão de Obra Estimada:</strong> ${horas} horas técnicas (~${dias} dia(s) úteis)<br>
-            <strong>Garantia de Certificação:</strong> 1 ano na infraestrutura
-          </div>
-        `;
-      } else {
-        res.innerHTML = `
-          <strong style="color: #10b981;">Serviço de Bancada / Servidor:</strong>
-          <ul style="font-size: 13px; color: var(--text-muted); margin: 8px 0; padding-left: 20px;">
-            <li>Montagem e fixação em Rack 19"</li>
-            <li>Configuração de controladora RAID 1/5/10</li>
-            <li>Instalação e endurecimento do Proxmox VE / Hyper-V</li>
-            <li>Testes de estresse de memória ECC e conectividade IPMI</li>
-          </ul>
-          <div style="font-size: 13px; border-top: 1px solid var(--border); padding-top: 8px;">
-            <strong>Prazo Técnico de Execução:</strong> 4 a 8 horas úteis
-          </div>
-        `;
-      }
-    }
-
-    function solicitarOrcamentoFormal() {
-      const tipo = document.getElementById('project-type').value;
-      const qty = document.getElementById('project-qty').value;
-      const msg = `Olá, solicito orçamento formal para o projeto: ${tipo.toUpperCase()} com quantidade de ${qty}.`;
-      window.open(`https://wa.me/5563981213180?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-
-    function solicitarContatoCorporativo(item) {
-      const msg = `Olá, gostaria de cotação corporativa B2B para: ${item}.`;
-      window.open(`https://wa.me/5563981213180?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-
-    // Inicializa na carga da página
-    calcularEscopo();
-    carregarProdutosShopee();
-  </script>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>JRBC TECH TECNOLOGIA LTDA</strong>
+        <p>CNPJ: 65.488.003/0001-61</p>
+        <address>Q ACSV SE 32 AV LO 05 LOTE 22, Nº 22, Plano Diretor Sul, Palmas - TO, CEP 77.021-026</address>
+      </div>
+      <div>
+        <strong>Atendimento</strong>
+        <a href="mailto:contato@jrbctech.com.br">contato@jrbctech.com.br</a>
+        <a href="tel:+5563936180837">+55 63 93618-0837</a>
+      </div>
+      <div>
+        <strong>Redes sociais</strong>
+        <a href="https://www.instagram.com/jrbc.tech/">Instagram</a>
+        <a href="https://www.linkedin.com/in/jrbc-tech-tecnologia-b16575454/">LinkedIn</a>
+        <a href="https://www.facebook.com/profile.php?id=61597176714572">Facebook</a>
+      </div>
+      <div>
+        <strong>Pagamento</strong>
+        <div class="payments"><span>InfinitePay</span><span>Pix</span><span>Cartões</span></div>
+      </div>
+    </div>
+  </footer>
+  <template id="cart-row">
+    <li class="cart-row">
+      <strong data-name></strong>
+      <div class="cart-controls">
+        <input type="number" min="1" step="1" inputmode="numeric">
+        <span data-line-total></span>
+        <button class="remove" type="button">Remover</button>
+      </div>
+    </li>
+  </template>
 </body>
 </html>
