@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
                    `🎯 *Interesse:* ${solution}\n` +
                    `📝 *Detalhes:* ${message}`;
 
-      const phone = '5563981213180';
+      const phone = '5563936180837';
       const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 
       window.open(url, '_blank');

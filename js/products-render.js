@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const badgeColor = isB2B ? 'background: #004aad; color: #fff;' : 'background: #ee4d2d; color: #fff;';
         
         const actionButton = prod.acao_tipo === 'whatsapp'
-          ? `<a href="https://wa.me/5563981213180?text=Olá,%20tenho%20interesse%20no%20produto%20${encodeURIComponent(prod.nome)}%20(ID:%20${prod.id})" 
+          ? `<a href="https://wa.me/5563936180837?text=Olá,%20tenho%20interesse%20no%20produto%20${encodeURIComponent(prod.nome)}%20(ID:%20${prod.id})"
                 target="_blank" 
                 class="btn-product btn-b2b" style="display:inline-block; padding:10px 16px; background:#25D366; color:#fff; text-decoration:none; border-radius:6px; font-weight:bold; margin-top:12px;">
                 ${prod.acao_texto}
